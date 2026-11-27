@@ -1,14 +1,14 @@
 -- Schema version, checked at startup so an old database gives a clear message
-PRAGMA user_version = 6;
+PRAGMA user_version = 7;
 
--- D1: User DB (patients, clinic admins and, from Sprint 3, doctors)
+-- D1: User DB (patients, clinic admins, doctors and the check-in tablet)
 CREATE TABLE users (
     id            INTEGER PRIMARY KEY AUTOINCREMENT,
     full_name     TEXT    NOT NULL,
     email         TEXT    NOT NULL UNIQUE,
     student_id    TEXT,
     password_hash TEXT    NOT NULL,
-    role          TEXT    NOT NULL CHECK (role IN ('patient', 'admin', 'doctor')),
+    role          TEXT    NOT NULL CHECK (role IN ('patient', 'admin', 'doctor', 'kiosk')),
     failed_logins INTEGER NOT NULL DEFAULT 0,          -- Sprint 4: lock after repeated wrong passwords
     locked_until  TEXT,
     created_at    TEXT    NOT NULL DEFAULT (datetime('now', 'localtime'))

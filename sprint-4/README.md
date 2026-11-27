@@ -132,6 +132,17 @@ On Windows, use `set` instead of `export`. If sending fails, the page still work
 - **Old database message:** a `clinic.db` from an earlier sprint shows a page explaining how to rebuild it, instead of crashing.
 - **Phone layout:** tidier header spacing on small screens.
 
+## Check-in kiosk
+
+A tablet at the front desk, ported from the original Sprint 3 kiosk. It logs in with its own account (`kiosk@torontomu.ca`, password from `KIOSK_PASSWORD`) and lands on **Clinic check-in** at `/kiosk`. That account can open nothing else.
+
+- **I have an appointment today:** the patient enters their student number **and** TMU email. A match marks today's booked appointment as checked in.
+- **I'm a walk-in:** full name, student number, TMU email, a doctor (or first available) and an optional reason. They join the walk-in queue and are told their place in line. Walk-ins from the tablet are never urgent, and a student can only be in the queue once.
+
+The tablet never says whether an account exists for what someone typed: a wrong number or email gets the same "we couldn't find a booking" answer, and walk-ins get the same reply either way.
+
+Changes from the original: the walk-in goes into Sprint 4's queue (doctor choice and position in line) instead of per-service queues with estimated times, and the `kiosk` role means `schema.sql` is now version 7 (run `flask --app app init-db` or `seed-demo` once to rebuild an older `clinic.db`).
+
 ## Settings
 
 | Environment variable | Default (development only) |
@@ -139,10 +150,11 @@ On Windows, use `set` instead of `export`. If sending fails, the page still work
 | `SECRET_KEY` | `dev-only-change-me` |
 | `ADMIN_INVITE_CODE` | `TMU-STAFF-2026` |
 | `DOCTOR_INVITE_CODE` | `TMU-DOCTOR-2026` |
+| `KIOSK_PASSWORD` | `kioskpass1` (the check-in tablet's login) |
 | `MAIL_SERVER`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM` | Not set (emails are printed). Port defaults to 587 with TLS. |
 | `APP_URL` | `http://127.0.0.1:5000` (used for links inside emails) |
 
-Change the first three before real people use the app.
+Change the secret key, the two invite codes and the kiosk password before real people use the app.
 
 ## Project structure
 
@@ -156,6 +168,7 @@ doctors.py        Doctor availability pages
 doctor_portal.py  Doctor dashboard and weekly hours
 admin.py          Admin dashboard, CSV export, doctor management
 walkins.py        Walk-in queue (front desk), queue logic, stepped-out emails
+kiosk.py          Check-in tablet: arrive for an appointment, walk-in sign-up (kiosk login)
 mailer.py         Sends emails (or prints them) and logs every one
 reminders.py      Day-before reminders: automatic check, send-reminders command
 db.py             Database connection, init-db, schema version check

@@ -66,6 +66,7 @@ def home_for(user):
     return {
         "admin": url_for("admin.dashboard"),
         "doctor": url_for("doctor.dashboard"),
+        "kiosk": url_for("kiosk.home"),
     }.get(user["role"], url_for("booking.my_appointments"))
 
 

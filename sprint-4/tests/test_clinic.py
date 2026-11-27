@@ -165,5 +165,6 @@ def test_init_db_command_rebuilds_an_empty_database(app, site):
     site.patient(1)
     result = app.test_cli_runner().invoke(args=["init-db"])
     assert "Database created" in result.output
-    assert site.one("SELECT COUNT(*) AS n FROM users")["n"] == 0
+    # only the check-in tablet's login is left; the patient is gone
+    assert [u["role"] for u in site.sql("SELECT role FROM users")] == ["kiosk"]
     assert site.one("SELECT COUNT(*) AS n FROM doctors")["n"] == 5

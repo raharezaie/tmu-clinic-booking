@@ -5,6 +5,7 @@ import sqlite3
 import click
 from flask import current_app, g
 from flask.cli import with_appcontext
+from werkzeug.security import generate_password_hash
 
 
 def get_db():
@@ -21,7 +22,9 @@ def close_db(_exc=None):
         db.close()
 
 
-SCHEMA_VERSION = 6  # matches PRAGMA user_version in schema.sql
+SCHEMA_VERSION = 7  # matches PRAGMA user_version in schema.sql
+
+KIOSK_EMAIL = "kiosk@torontomu.ca"   # the clinic tablet's login
 
 SAMPLE_DOCTORS = [
     # (name, email, specialty, department, [(weekday, start, end), ...])
@@ -52,6 +55,11 @@ def init_db():
             "INSERT INTO doctor_schedules (doctor_id, weekday, start_time, end_time) VALUES (?, ?, ?, ?)",
             [(cur.lastrowid, d, s, e) for d, s, e in shifts],
         )
+    # Device login for the waiting-room check-in tablet
+    db.execute(
+        "INSERT INTO users (full_name, email, password_hash, role) VALUES ('Clinic check-in tablet', ?, ?, 'kiosk')",
+        (KIOSK_EMAIL, generate_password_hash(current_app.config["KIOSK_PASSWORD"])),
+    )
     db.commit()
 
 
@@ -63,7 +71,7 @@ def init_db_command():
     if os.path.exists(path):
         os.remove(path)
     init_db()
-    click.echo("Database created with sample doctors.")
+    click.echo(f"Database created with sample doctors. Kiosk login: {KIOSK_EMAIL}")
 
 
 def init_app(app):

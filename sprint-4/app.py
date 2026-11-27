@@ -13,6 +13,7 @@ import db
 import demo
 import doctor_portal
 import doctors
+import kiosk
 import reminders
 import walkins
 
@@ -24,6 +25,7 @@ def create_app(test_config=None):
         DATABASE=os.path.join(app.root_path, "clinic.db"),
         ADMIN_INVITE_CODE=os.environ.get("ADMIN_INVITE_CODE", "TMU-STAFF-2026"),
         DOCTOR_INVITE_CODE=os.environ.get("DOCTOR_INVITE_CODE", "TMU-DOCTOR-2026"),
+        KIOSK_PASSWORD=os.environ.get("KIOSK_PASSWORD", "kioskpass1"),   # the check-in tablet's login
         # Email notifications. With no MAIL_SERVER, emails are printed in the terminal instead.
         APP_URL=os.environ.get("APP_URL", "http://127.0.0.1:5000"),
         MAIL_SERVER=os.environ.get("MAIL_SERVER"),
@@ -42,7 +44,8 @@ def create_app(test_config=None):
     # Sprint 4: the defaults are public on GitHub, so warn if they're used outside development
     if not (app.debug or app.testing):
         for key, default in (("SECRET_KEY", "dev-only-change-me"), ("ADMIN_INVITE_CODE", "TMU-STAFF-2026"),
-                             ("DOCTOR_INVITE_CODE", "TMU-DOCTOR-2026")):
+                             ("DOCTOR_INVITE_CODE", "TMU-DOCTOR-2026"),
+                             ("KIOSK_PASSWORD", "kioskpass1")):
             if app.config[key] == default:
                 app.logger.warning("%s is still the default value. Set the %s environment variable "
                                    "before real users sign up.", key, key)
@@ -56,6 +59,7 @@ def create_app(test_config=None):
     app.register_blueprint(doctors.bp)
     app.register_blueprint(doctor_portal.bp)
     app.register_blueprint(walkins.bp)
+    app.register_blueprint(kiosk.bp)
     app.jinja_env.globals["csrf_token"] = auth.csrf_token
 
     @app.route("/")

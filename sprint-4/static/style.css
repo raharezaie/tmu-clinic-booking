@@ -304,3 +304,10 @@ label.check input { margin-top: 4px; }
 .msgfoot .sentmark { margin: 0; }
 .tag.newtag { background: var(--blue); color: #fff; }
 .sentmark.fail { color: var(--bad); font-weight: 600; }
+
+/* Check-in tablet: same layout as the original kiosk. Scoped so other pages don't change. */
+.kiosk-page { padding-top: 32px; }
+.kiosk-page .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
+.kiosk-page .formrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; padding: 16px 18px; margin-top: 10px; }
+.kiosk-page .formrow label { flex: 1 1 180px; }
+.kiosk-page .formrow input[type=hidden] { display: none; }
