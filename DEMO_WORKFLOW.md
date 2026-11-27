@@ -1,7 +1,54 @@
 # TMU Health Booking: demo workflow for filming
 
 **URL:** http://127.0.0.1:5050 (port 5000 is taken by macOS AirPlay, so the app runs on 5050)
-**Every password:** `password123` (kiosk: `kioskpass1`)
+
+## All logins and codes (cheat sheet)
+
+Log in at **http://127.0.0.1:5050/login**. It's the same login page for every role.
+
+### Accounts used in this demo
+
+| Scene | Role | Email | Password | Student # |
+|---|---|---|---|---|
+| 1 | Patient | `jo.park@torontomu.ca` | `password123` | `501111111` |
+| 2 | Patient | `sam.lee@torontomu.ca` | `password123` | `501234567` |
+| 3 | Kiosk (tablet) | `kiosk@torontomu.ca` | `kioskpass1` | none |
+| 4 | Doctor (Dr. Priya Raman) | `priya.raman@torontomu.ca` | `password123` | none |
+| 5 | Clinic admin (front desk) | `frontdesk@torontomu.ca` | `password123` | none |
+
+### Other demo accounts (all use password `password123`)
+
+| Role | Email | Student # |
+|---|---|---|
+| Doctor (Dr. Aisha Bello) | `aisha.bello@torontomu.ca` | none |
+| Patient: Maya Singh | `maya.singh@torontomu.ca` | `502222222` |
+| Patient: Leo Tran | `leo.tran@torontomu.ca` | `503333333` |
+| Patient: Ava Brooks | `ava.brooks@torontomu.ca` | `504444444` |
+| Patient: Omar Haddad | `omar.haddad@torontomu.ca` | `505555555` |
+| Patient: Nia Clarke | `nia.clarke@torontomu.ca` | `506666666` |
+| Patient: Ben Ortiz | `ben.ortiz@torontomu.ca` | `507777777` |
+
+### What you type in the demo
+
+| Where | Field | Value |
+|---|---|---|
+| Kiosk: wrong check-in (Scene 3) | Student number / Email | `503333333` / `wrong@torontomu.ca` |
+| Kiosk: real check-in (Scene 3) | Student number / Email | `503333333` / `leo.tran@torontomu.ca` |
+| Kiosk: walk-in (Scene 3) | Name / Student # / Email / Reason | `Alex Kim` / `509876543` / `alex.kim@torontomu.ca` / `Headache` |
+| Admin: add walk-in (Scene 5) | Name / Reason / Urgency | `Noah Green` / `Chest tightness` / Urgent |
+| Security check (Scene 3) | Address bar | `127.0.0.1:5050/admin/dashboard` |
+
+### Sign-up pages and invite codes (bonus clips)
+
+| Page | URL | Code needed |
+|---|---|---|
+| Patient sign-up | http://127.0.0.1:5050/register | None. Needs an `@torontomu.ca` email, a 9-digit student number, and a password of at least 8 characters typed twice (same rules for admin and doctor sign-up) |
+| Admin (staff) sign-up | http://127.0.0.1:5050/admin/register | Staff invite code: `TMU-STAFF-2026` |
+| Doctor sign-up | http://127.0.0.1:5050/doctor/register | Doctor invite code: `TMU-DOCTOR-2026` |
+
+For example, a doctor can sign up as `marcus.chen@torontomu.ca` with code `TMU-DOCTOR-2026`. The account links to Dr. Marcus Chen's existing profile, along with his schedule and bookings.
+
+These are the development defaults, and they're public on GitHub. The README says to change them before real people use the app.
 
 The order is planned so that each scene **causes** something the next scene **shows**:
 Jo cancels, so Sam gets booked from the wait list. The kiosk checks Leo in and adds a walk-in, so the doctor sees both. The admin's Emails page at the end shows every email the earlier scenes sent.
@@ -29,7 +76,7 @@ Tip: do one practice run, then run `seed-demo` again before the real take to res
 
 ## Scene 1: Patient Jo Park books, reschedules, cancels (about 3 min)
 
-Log in: `jo.park@torontomu.ca`
+Log in: `jo.park@torontomu.ca` / password `password123`
 
 1. **Login page.** Mention there's one login page for every role, and that each role lands on its own home page.
 2. **Doctors** → click **Dr. Marcus Chen** → show the weekly availability grid (30-minute slots).
@@ -43,7 +90,7 @@ Log in: `jo.park@torontomu.ca`
 
 ## Scene 2: Patient Sam Lee gets the slot automatically (about 1.5 min)
 
-Log in: `sam.lee@torontomu.ca`
+Log in: `sam.lee@torontomu.ca` / password `password123`
 
 1. Point out the gold badge on **Messages**: 2 new.
 2. **Messages**: "You're booked: Wed Dec 02 at 13:00", highlighted as new, with when it was emailed. Below it is older history (a reminder that's already been read).
@@ -53,7 +100,7 @@ Log in: `sam.lee@torontomu.ca`
 
 ## Scene 3: Check-in kiosk (front desk tablet) (about 2 min)
 
-Log in: `kiosk@torontomu.ca` / `kioskpass1`. It lands on **Clinic check-in**, and that's the only page it can open.
+Log in: `kiosk@torontomu.ca` / password `kioskpass1`. It lands on **Clinic check-in**, and that's the only page it can open.
 
 1. **I have an appointment today** with wrong details: student number `503333333`, email `wrong@torontomu.ca` → **Check in**.
    Generic answer: "We couldn't find a booking…". Say: *"It never reveals whether an account exists. That's a privacy feature."*
@@ -65,7 +112,7 @@ Log in: `kiosk@torontomu.ca` / `kioskpass1`. It lands on **Clinic check-in**, an
 
 ## Scene 4: Doctor Priya Raman's day (about 3 min)
 
-Log in: `priya.raman@torontomu.ca`
+Log in: `priya.raman@torontomu.ca` / password `password123`
 
 1. **My day**: summary counts, and today's list with every status (Completed, No-show, Checked-in, Booked, Cancelled, "from wait list").
    Point out that **Leo Tran is now Checked-in**. That came from the kiosk.
@@ -80,7 +127,7 @@ Log in: `priya.raman@torontomu.ca`
 
 ## Scene 5: Clinic admin / front desk (about 4 min, the finale)
 
-Log in: `frontdesk@torontomu.ca`
+Log in: `frontdesk@torontomu.ca` / password `password123`
 
 1. **Dashboard**: Clinic summary tiles, **Doctors on shift** capacity bars, **Last 7 days** trend, and today's appointment table. Everything the doctor just did is reflected here (Maya and Leo completed).
 2. **Download CSV**: the day's appointments as a spreadsheet.
